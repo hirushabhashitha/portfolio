@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f6fb; --fg: #0f172a; --muted: #5b6478;
+  --card: rgba(255,255,255,.75); --line: rgba(15,23,42,.12);
+  --a1: #4f46e5; --a2: #0891b2;
+}
+[data-theme="dark"] {
+  --bg: #070b1a; --fg: #e6ebf8; --muted: #98a2bd;
+  --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.12);
+  --a1: #818cf8; --a2: #22d3ee;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body), system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; }
+section { scroll-margin-top: 4rem; }
+:focus-visible { outline: 2px solid var(--a2); outline-offset: 3px; }
+
+.glass { background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 1.25rem; }
+.grad-bg { background: linear-gradient(90deg, var(--a1), var(--a2)); }
+.grad-text { background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%); }
+.blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35; animation: float 14s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .blob, .caret { animation: none; } }
